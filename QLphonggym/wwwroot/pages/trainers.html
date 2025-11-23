@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huấn luyện viên - Hệ thống Quản lý Phòng Gym</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <header>
+        <h1>Hệ thống Quản lý Phòng Gym</h1>
+        <nav>
+            <ul>
+                <li><a href="/pages/dashboard.html">Bảng điều khiển</a></li>
+                <li><a href="/pages/members.html">Thành viên</a></li>
+                <li><a href="/pages/packages.html">Gói tập</a></li>
+                <li><a href="/pages/sessions.html">Buổi tập</a></li>
+                <li><a href="/pages/attendance.html">Điểm danh</a></li>
+                <li><a href="/pages/reports.html">Báo cáo</a></li>
+                <li><a href="/pages/trainers.html" class="active">Huấn luyện viên</a></li>
+                <li><a href="#" onclick="logout(); return false;">Đăng xuất</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div style="margin-bottom: 2rem;">
+            <h2 style="color: white; font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem;">🏋️ Quản lý Huấn luyện viên</h2>
+            <p style="color: rgba(255, 255, 255, 0.8);">Quản lý tài khoản và thông tin huấn luyện viên</p>
+        </div>
+        <div class="card">
+            <div class="card-header d-flex justify-between align-center">
+                <h2 style="margin: 0;">Danh sách huấn luyện viên</h2>
+                <button class="btn btn-primary" onclick="showAddTrainerForm()">
+                    <span>➕</span>
+                    <span>Thêm huấn luyện viên</span>
+                </button>
+            </div>
+            <div id="alertContainer"></div>
+            <div id="trainersTableContainer">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Thêm/Sửa Huấn luyện viên -->
+    <div id="trainerModal" class="d-none" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+        <div class="card" style="max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto; background: rgba(20, 20, 20, 0.95); backdrop-filter: blur(30px);">
+            <div class="card-header">
+                <h2 id="modalTitle">Thêm huấn luyện viên</h2>
+            </div>
+            <form id="trainerForm">
+                <div class="form-group">
+                    <label for="username">Tên đăng nhập *</label>
+                    <input type="text" id="username" name="username" placeholder="Nhập tên đăng nhập" required>
+                </div>
+                <div class="form-group">
+                    <label for="fullName">Họ và tên *</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Nhập họ và tên" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" placeholder="Nhập email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Mật khẩu *</label>
+                    <input type="password" id="password" name="password" placeholder="Nhập mật khẩu" required>
+                </div>
+                <div class="form-group">
+                    <label for="specialization">Chuyên môn</label>
+                    <input type="text" id="specialization" name="specialization" placeholder="VD: Tập luyện sức mạnh, Yoga, Cardio...">
+                </div>
+                <div class="form-group">
+                    <label for="experience">Số năm kinh nghiệm</label>
+                    <input type="number" id="experience" name="experience" placeholder="VD: 5" min="0">
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Lưu</button>
+                    <button type="button" class="btn btn-secondary" onclick="hideTrainerForm()">Hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/apiClient.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/permissions.js"></script>
+    <script src="/js/trainers.js"></script>
+</body>
+</html>
+

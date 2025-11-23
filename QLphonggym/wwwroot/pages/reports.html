@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo - Hệ thống Quản lý Phòng Gym</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <header>
+        <h1>Hệ thống Quản lý Phòng Gym</h1>
+        <nav>
+            <ul>
+                <li><a href="/pages/dashboard.html">Bảng điều khiển</a></li>
+                <li><a href="/pages/members.html">Thành viên</a></li>
+                <li><a href="/pages/packages.html">Gói tập</a></li>
+                <li><a href="/pages/sessions.html">Buổi tập</a></li>
+                <li><a href="/pages/attendance.html">Điểm danh</a></li>
+                <li><a href="/pages/reports.html" class="active">Báo cáo</a></li>
+                <li><a href="#" onclick="logout(); return false;">Đăng xuất</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div style="margin-bottom: 2rem;">
+            <h2 style="color: white; font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem;">📊 Báo cáo & Thống kê</h2>
+            <p style="color: rgba(255, 255, 255, 0.8);">Xem các báo cáo và thống kê hệ thống</p>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h2 style="margin: 0;">💰 Báo cáo Doanh thu</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="startDate">Từ ngày</label>
+                    <input type="date" id="startDate">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="endDate">Đến ngày</label>
+                    <input type="date" id="endDate">
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="loadRevenueReport()">
+                <span>📊</span>
+                <span>Tạo báo cáo</span>
+            </button>
+            <div id="revenueReport" class="mt-3"></div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+            <div class="card-header">
+                <h2 style="margin: 0;">⚠️ Thẻ thành viên sắp hết hạn</h2>
+            </div>
+            <div class="form-group" style="max-width: 200px;">
+                <label for="days">Số ngày trước</label>
+                <input type="number" id="days" value="7" min="1">
+            </div>
+            <button class="btn btn-primary" onclick="loadExpiringMemberships()">
+                <span>🔄</span>
+                <span>Tải</span>
+            </button>
+            <div id="expiringMembershipsTable" class="mt-3">
+                <div class="spinner"></div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+            <div class="card-header">
+                <h2 style="margin: 0;">✅ Thẻ thành viên đang hoạt động</h2>
+            </div>
+            <button class="btn btn-primary" onclick="loadActiveMemberships()">
+                <span>🔄</span>
+                <span>Tải</span>
+            </button>
+            <div id="activeMembershipsTable" class="mt-3">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/apiClient.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/permissions.js"></script>
+    <script src="/js/reports.js"></script>
+</body>
+</html>
+
